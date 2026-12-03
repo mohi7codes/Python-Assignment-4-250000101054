@@ -1,0 +1,5 @@
+num = float(input("Enter a number: "))
+print("Absolute value:", abs(num))
+print("Rounded value:", round(num))
+powr = int(input("Enter a power: "))
+print("Power:", pow(num, powr))

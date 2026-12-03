@@ -1,0 +1,17 @@
+from pathlib import Path
+import importlib.util
+dr = Path("student_package")
+dr.mkdir(exist_ok=True)
+(dr / "__init__.py").write_text("", encoding="utf-8")
+(dr / "addition.py").write_text("def add(a, b):\n    return a + b\n", encoding="utf-8")
+(dr / "multiplication.py").write_text("def multiply(a, b):\n    return a * b\n", encoding="utf-8")
+spec1 = importlib.util.spec_from_file_location("addition", dr / "addition.py")
+am = importlib.util.module_from_spec(spec1)
+spec1.loader.exec_module(am)
+spec2 = importlib.util.spec_from_file_location("multiplication", dr / "multiplication.py")
+mm = importlib.util.module_from_spec(spec2)
+spec2.loader.exec_module(mm)
+x = float(input("Enter the first number: "))
+y = float(input("Enter the second number: "))
+print("Sum:", am.add(x, y))
+print("Product:", mm.multiply(x, y))

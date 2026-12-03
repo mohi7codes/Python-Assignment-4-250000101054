@@ -1,0 +1,7 @@
+num = input("Enter a number: ")
+num = int(num)
+dec = float(num)
+s = str(num)
+print("Integer:", num, type(num))
+print("Float:", dec, type(dec))
+print("String:", s, type(s))
